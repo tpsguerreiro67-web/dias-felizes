@@ -1,0 +1,28 @@
+# Opções Fáceis para Ter Dias Felizes
+
+Site estático em português de Portugal, adaptável a telemóveis e computadores.
+
+## Ficheiros
+- `index.html` — estrutura e conteúdo do site.
+- `style.css` — cores, imagens, disposição e adaptação a ecrãs.
+- `script.js` — menu móvel, conselho aleatório e agenda com gravação local.
+
+## Ver o site no computador
+Abra `index.html` num navegador. É necessária ligação à Internet para carregar as fotografias e os tipos de letra externos.
+
+## Colocar online gratuitamente com GitHub Pages
+1. Crie uma conta em https://github.com/ (se ainda não tiver).
+2. Crie um repositório público, por exemplo `dias-felizes`.
+3. Carregue os três ficheiros (`index.html`, `style.css` e `script.js`) para a pasta principal do repositório.
+4. No repositório, abra **Settings → Pages**.
+5. Em **Build and deployment**, escolha **Deploy from a branch**.
+6. Escolha a branch `main` e a pasta `/ (root)` e carregue em **Save**.
+7. Aguarde a publicação. O GitHub apresenta o endereço público do site na mesma página Pages.
+
+Também pode publicar estes três ficheiros em serviços de alojamento estático como Netlify ou Cloudflare Pages.
+
+## Notas importantes
+- A agenda é guardada apenas no armazenamento local do navegador/dispositivo. Não existe conta, sincronização entre dispositivos ou envio dos registos para um servidor.
+- Se limpar os dados do navegador, os registos guardados podem ser apagados. Faça cópias do que quiser conservar.
+- As fotografias e os tipos de letra são carregados de serviços externos (Unsplash e Google Fonts), pelo que precisam de Internet. Pode substituir os endereços das imagens no HTML/CSS por fotografias próprias.
+- O site é um ponto de partida funcional; antes de recolher dados de visitantes, adicionar publicidade ou criar contas, será necessário implementar as medidas de privacidade adequadas.
