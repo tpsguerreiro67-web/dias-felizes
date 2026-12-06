@@ -43,10 +43,10 @@ dateLabel.append(dateInput);
 form.insertBefore(dateLabel, form.firstElementChild);
 
 const entriesSection = document.createElement("section");
-entriesSection.className = "saved-entries";
+entriesSection.className = "agenda-board";
 entriesSection.setAttribute("aria-labelledby", "saved-entries-title");
-entriesSection.innerHTML = '<h3 id="saved-entries-title">Páginas guardadas</h3><p class="entries-empty">As páginas que guardares vão aparecer aqui.</p><ul class="entries-list"></ul>';
-form.insertBefore(entriesSection, form.querySelector(".form-actions"));
+entriesSection.innerHTML = '<h3 id="saved-entries-title">Dias guardados</h3><p class="entries-empty">As páginas que guardares vão aparecer aqui, organizadas por data.</p><ol class="agenda-list"></ol>';
+form.parentElement.insertBefore(entriesSection, form);
 
 const saveButton = form.querySelector('button[type="submit"]');
 saveButton.textContent = "Guardar na agenda";
@@ -88,7 +88,7 @@ function loadSelectedEntry() {
 }
 
 function renderEntries() {
-  const list = entriesSection.querySelector(".entries-list");
+  const list = entriesSection.querySelector(".agenda-list");
   const empty = entriesSection.querySelector(".entries-empty");
   list.replaceChildren();
   const dates = Object.keys(entries).filter(date => fields.some(name => entries[date][name]))
@@ -96,10 +96,33 @@ function renderEntries() {
   empty.hidden = dates.length > 0;
   dates.forEach(date => {
     const item = document.createElement("li");
+    item.className = "agenda-entry";
+
+    const marker = document.createElement("div");
+    marker.className = "agenda-date";
+    const day = document.createElement("span");
+    day.className = "agenda-day";
+    day.textContent = new Intl.DateTimeFormat("pt-PT", { day: "2-digit", timeZone: "UTC" })
+      .format(new Date(date + "T12:00:00Z"));
+    const month = document.createElement("span");
+    month.className = "agenda-month";
+    month.textContent = new Intl.DateTimeFormat("pt-PT", { month: "short", timeZone: "UTC" })
+      .format(new Date(date + "T12:00:00Z")).replace(".", "");
+    marker.append(day, month);
+
+    const details = document.createElement("div");
+    details.className = "agenda-details";
+    const heading = document.createElement("h4");
+    heading.textContent = formatDate(date);
+    const preview = document.createElement("p");
+    const firstNote = fields.map(name => entries[date][name]).find(value => value && value.trim());
+    preview.textContent = firstNote ? firstNote.trim() : "Página sem notas.";
+    details.append(heading, preview);
+
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "entry-link";
-    button.textContent = formatDate(date);
+    button.className = "agenda-open";
+    button.textContent = "Abrir";
     button.setAttribute("aria-label", "Abrir página de " + formatDate(date));
     button.addEventListener("click", () => {
       dateInput.value = date;
@@ -107,7 +130,8 @@ function renderEntries() {
       dateInput.scrollIntoView({ behavior: "smooth", block: "center" });
       dateInput.focus({ preventScroll: true });
     });
-    item.append(button);
+
+    item.append(marker, details, button);
     list.append(item);
   });
 }
